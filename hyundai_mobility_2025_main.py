@@ -284,8 +284,8 @@ async def main():
             if pillar_detection_enabled and (not parking_done):
                 if detect_pillar_simple():  # Use first detected pillar
                     stop()
-                    print("=== First pillar detected: move forward 420° and start parking ===")
-                    # Adjust position before parking: move forward 420°
+                    print("=== First pillar detected: move forward and start parking ===")
+                    # Drive past the first pillar before backing in
                     await motor_pair.move_tank_for_degrees(motor_pair.PAIR_1, PARK_FORWARD, 360, 360)
                     time.sleep(0.3)
                     # Parking sequence
